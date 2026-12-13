@@ -1,0 +1,33 @@
+SQLite integrity_check: ok
+foreign_key_check: 0 violations
+Query 1: SELECT name,status FROM departments WHERE status='active' ORDER BY department_id;
+['name', 'status']
+('Department A', 'active')
+('Department B', 'active')
+('Department C', 'active')
+('Department E', 'active')
+
+Query 2: SELECT COUNT(*) AS total FROM tickets;
+['total']
+(7,)
+
+Query 3: SELECT i.name AS object, e.event_date, e.response_hours FROM tickets e JOIN services i ON e.service_id=i.service_id ORDER BY e.ticket_id;
+['object', 'event_date', 'response_hours']
+('Mail', '2026-11-18', 2)
+('File share', '2026-11-19', 11)
+('Helpdesk', '2026-11-20', 6)
+('Portal', '2026-11-21', 27)
+('Office network', '2026-11-22', 3)
+('Mail', '2026-11-23', 15)
+('File share', '2026-11-24', 9)
+
+SQLite connected: 3.46.1
+Integrity: ok
+Search: [(1, 'Mail', 4)]
+(1, 'Mail', '2026-11-18', 2, 'OK')
+(2, 'File share', '2026-11-19', 11, 'WARNING')
+(3, 'Helpdesk', '2026-11-20', 6, 'OK')
+(4, 'Portal', '2026-11-21', 27, 'WARNING')
+(5, 'Office network', '2026-11-22', 3, 'OK')
+(6, 'Mail', '2026-11-23', 15, 'WARNING')
+(7, 'File share', '2026-11-24', 9, 'WARNING')

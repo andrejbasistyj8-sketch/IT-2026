@@ -1,0 +1,9 @@
+Тема: Облік інцидентів служби ІТ-підтримки
+Домен: Підрозділи, фахівці, інформаційні сервіси та звернення.
+Усі записи синтетичні.
+1. Підрозділи (departments): department_id, name, location, status
+2. Фахівці (specialists): specialist_id, name, specialty, status
+3. ІТ-сервіси (services): service_id, name, department_id, sla_hours
+4. Звернення (tickets): ticket_id, specialist_id, service_id, event_date, response_hours
+Зв’язки: departments 1:N services; specialists 1:N tickets; services 1:N tickets.
+Показник: response_hours; умовний поріг 8.

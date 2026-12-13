@@ -1,0 +1,32 @@
+@startuml
+hide circle
+skinparam linetype ortho
+entity "Підрозділи" as departments {
+  * department_id : INTEGER <<PK>>
+  * name : TEXT
+  * location : TEXT
+  * status : TEXT
+}
+entity "Фахівці" as specialists {
+  * specialist_id : INTEGER <<PK>>
+  * name : TEXT
+  * specialty : TEXT
+  * status : TEXT
+}
+entity "ІТ-сервіси" as services {
+  * service_id : INTEGER <<PK>>
+  * name : TEXT
+  * department_id : INTEGER <<FK>>
+  * sla_hours : INTEGER
+}
+entity "Звернення" as tickets {
+  * ticket_id : INTEGER <<PK>>
+  * specialist_id : INTEGER <<FK>>
+  * service_id : INTEGER <<FK>>
+  * event_date : TEXT
+  * response_hours : INTEGER
+}
+departments ||--o{ services
+specialists ||--o{ tickets
+services ||--o{ tickets
+@enduml

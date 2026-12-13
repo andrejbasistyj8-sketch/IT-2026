@@ -1,0 +1,36 @@
+@startuml
+hide circle
+entity departments {
+ * department_id : INTEGER <<PK>>
+ --
+ * name : TEXT <<UQ>>
+}
+entity document_types {
+ * type_id : INTEGER <<PK>>
+ --
+ * name : TEXT <<UQ>>
+}
+entity documents {
+ * document_id : INTEGER <<PK>>
+ --
+ * reg_no : TEXT <<UQ>>
+ * title : TEXT
+ * created_on : DATE
+ * department_id : INTEGER <<FK>>
+ * type_id : INTEGER <<FK>>
+ * status : TEXT
+}
+entity tags {
+ * tag_id : INTEGER <<PK>>
+ --
+ * name : TEXT <<UQ>>
+}
+entity document_tags {
+ * document_id : INTEGER <<PK, FK>>
+ * tag_id : INTEGER <<PK, FK>>
+}
+departments ||--o{ documents
+document_types ||--o{ documents
+documents ||--o{ document_tags
+tags ||--o{ document_tags
+@enduml
