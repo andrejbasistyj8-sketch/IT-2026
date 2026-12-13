@@ -1,0 +1,14 @@
+Практична 2.5: PostgreSQL + VS Code
+1. Встановіть SQLTools та PostgreSQL/Cockroach Driver. Відкрийте practice2_5.
+2. Перевірте версію PostgreSQL та каталог bin. Для PowerShell скриптів вкажіть свій -PgBin, якщо версія не 19. Наприклад:
+   .\setup.ps1 -PgBin "C:\Program Files\PostgreSQL\17\bin"
+   Використовуйте лише власний навчальний сервер; скрипт створює нові БД і глобальні ролі, виконується один раз. Якщо такі вже існують, не видаляйте їх навмання.
+3. Введіть пароль адміністратора; задайте різні паролі analyst/operator/auditor інтерактивно. Не записуйте їх у Git.
+4. Додайте PostgreSQL bin до PATH термінала, створіть три SQLTools підключення та зафіксуйте докази. Запустіть тести (кожен запитає пароль відповідного логіна):
+   psql -h localhost -U lab25_analyst -d docs_admin_lab -f test_analyst.sql
+   psql -h localhost -U lab25_operator -d docs_admin_lab -f test_operator.sql
+   psql -h localhost -U lab25_auditor -d docs_admin_lab -f test_auditor.sql
+   Для негативних тестів очікується SQLSTATE 42501. Якщо код інший, перевірте причину.
+5. Як postgres виконайте 07_revoke.sql. Як оператор виконайте test_revoked.sql (очікується 42501). Як postgres виконайте 08_restore_grant.sql. Повторіть test_operator.sql.
+6. Запустіть .\backup_restore.ps1 (за потреби -PgBin та -Port). Він створює custom і plain dump, список об'єктів, SHA-256, відновлену і мігровану БД та порівнює дані/права. Локальна міграція — варіант A посібника.
+7. Повторіть тести трьох реальних логінів для docs_admin_restored і docs_admin_migrated. Заповніть report.md. Не завантажуйте резервні копії, паролі або службові дані у публічний репозиторій. Скріншоти без секретів і архів передавайте відповідно до вимог викладача.
